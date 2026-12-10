@@ -56,64 +56,61 @@ video{display:block;width:100%;max-height:74vh;aspect-ratio:16/9;background:#000
   </div>
 </dialog>
 
+<script src="videos.js"></script>
 <script>
-// Array order is the learning order. Each video is [file name in batch1/ and thumbs/, module, title, seconds].
-const MODULES = ['Sales', 'Procurement', 'Inventory', 'Production', 'Exim', 'Common'];
-const VIDEOS = [
-  ['s1-work-instruction', 'Sales', 'Terbitkan Working Instruction', 234],
-  ['01-production-order', 'Production', 'Production Order', 167],
-  ['02-line-allocation', 'Production', 'Alokasi Line dan Work Order', 227],
-  ['03-production-schedule', 'Production', 'Jadwal Produksi Mingguan', 160],
-  ['04-cutting-issue-order', 'Production', 'W/I Pengeluaran Bahan Cutting', 126],
-  ['s2-stock-out', 'Inventory', 'Stock Out', 106],
-  ['05-cutting', 'Production', 'Potong dan Bundel', 131],
-  ['06-production-output', 'Production', 'Output Produksi', 197],
-  ['07-qc', 'Production', 'Inspeksi QC', 128],
-  ['08-work-completed', 'Production', 'Work Completed', 119],
-];
 const KEY = 'tutorial-watched';
 
 const $ = id => document.getElementById(id);
 const clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const player = $('player'), video = $('video');
-let watched, tab = 'Semua', at = 0;
+let watched, tab = 'Semua', current;
 try { watched = new Set(JSON.parse(localStorage.getItem(KEY))); } catch { watched = new Set(); }
 
-function row([file, , title, secs]) {
-  const step = VIDEOS.findIndex(v => v[0] === file) + 1;
-  return `<button class="row" type="button" data-file="${file}">
-    <img src="thumbs/${file}.jpg" alt="" loading="lazy">
-    <div><b>${title}</b><span>Langkah ${step} · ${clock(secs)}</span></div>
-    ${watched.has(file) ? '<span class="done">✓ Ditonton</span>' : ''}
+const ALL = [...FLOW, ...EXTRAS];
+const find = path => ALL.find(v => v[0] === path);
+const moduleOf = path => MODULES.find(m => path.startsWith(m.toLowerCase() + '/'));
+
+function row([path, title, secs]) {
+  const step = FLOW.findIndex(v => v[0] === path) + 1;
+  const meta = [step && `Langkah ${step}`, tab === 'Semua' && moduleOf(path), clock(secs)].filter(Boolean).join(' · ');
+  return `<button class="row" type="button" data-path="${path}">
+    <img src="videos/${path}.jpg" alt="" loading="lazy">
+    <div><b>${title}</b><span>${meta}</span></div>
+    ${watched.has(path) ? '<span class="done">✓ Ditonton</span>' : ''}
   </button>`;
 }
 
-function render() {
-  const seen = VIDEOS.filter(v => watched.has(v[0])).length;
-  $('progress').textContent = `${seen} dari ${VIDEOS.length} video sudah ditonton`;
+const group = (heading, videos) => videos.length ? `<h2>${heading}</h2>${videos.map(row).join('')}` : '';
 
-  const next = VIDEOS.findIndex(v => !watched.has(v[0]));
-  const target = VIDEOS[Math.max(next, 0)];
-  const label = seen === 0 ? 'Mulai belajar' : next < 0 ? 'Ulangi dari awal' : 'Lanjutkan';
-  $('resume').innerHTML = `▶ ${label}<small>${target[2]} · ${clock(target[3])}</small>`;
-  $('resume').dataset.file = target[0];
+function render() {
+  const seen = ALL.filter(v => watched.has(v[0])).length;
+  $('progress').textContent = `${seen} dari ${ALL.length} video sudah ditonton`;
+
+  const done = FLOW.filter(v => watched.has(v[0])).length;
+  const target = FLOW.find(v => !watched.has(v[0])) || FLOW[0];
+  const label = done === 0 ? 'Mulai alur utama' : done === FLOW.length ? 'Ulangi alur utama' : 'Lanjutkan';
+  $('resume').innerHTML = `▶ ${label}<small>${target[1]} · ${clock(target[2])}</small>`;
+  $('resume').dataset.path = target[0];
 
   $('tabs').innerHTML = ['Semua', ...MODULES].map(m =>
     `<button type="button" data-tab="${m}" aria-pressed="${m === tab}">${m}</button>`).join('');
 
-  // "Semua" keeps the learning order in one list; a module tab shows only that module.
-  const shown = VIDEOS.filter(v => tab === 'Semua' || v[1] === tab);
-  $('list').innerHTML = (tab === 'Semua' ? '<h2>Urutan belajar</h2>' : '') +
-    (shown.map(row).join('') || '<p class="empty">Video untuk modul ini sedang disiapkan.</p>');
+  const inTab = v => tab === 'Semua' || moduleOf(v[0]) === tab;
+  $('list').innerHTML = group('Alur utama', FLOW.filter(inTab)) + group('Materi tambahan', EXTRAS.filter(inTab))
+    || '<p class="empty">Video untuk modul ini sedang disiapkan.</p>';
 }
 
-function play(index) {
-  at = index;
-  const [file, module, title] = VIDEOS[at];
-  $('title').textContent = `${at + 1}/${VIDEOS.length} · ${module}: ${title}`;
-  $('prev').disabled = at === 0;
-  $('next').disabled = at === VIDEOS.length - 1;
-  video.src = `batch1/${file}.mp4`;
+// Previous / next and auto-play stay inside the list the video belongs to.
+function play(path) {
+  const flow = FLOW.some(v => v[0] === path);
+  const list = flow ? FLOW : EXTRAS.filter(v => moduleOf(v[0]) === moduleOf(path));
+  const at = list.findIndex(v => v[0] === path);
+  current = { path, prev: list[at - 1]?.[0], next: list[at + 1]?.[0], flow };
+  const place = flow ? `${at + 1}/${list.length}` : 'Materi tambahan';
+  $('title').textContent = `${place} · ${moduleOf(path)}: ${find(path)[1]}`;
+  $('prev').disabled = !current.prev;
+  $('next').disabled = !current.next;
+  video.src = `videos/${path}.mp4`;
   if (!player.open) player.showModal();
   video.play().catch(() => {}); // autoplay may be blocked; the controls stay usable
 }
@@ -122,16 +119,16 @@ document.querySelector('main').addEventListener('click', e => {
   const el = e.target.closest('button');
   if (!el) return;
   if (el.dataset.tab) { tab = el.dataset.tab; render(); $('tabs').querySelector('[aria-pressed=true]').focus(); }
-  else play(VIDEOS.findIndex(v => v[0] === el.dataset.file));
+  else play(el.dataset.path);
 });
 video.addEventListener('ended', () => {
-  watched.add(VIDEOS[at][0]);
+  watched.add(current.path);
   try { localStorage.setItem(KEY, JSON.stringify([...watched])); } catch { /* private mode: progress lasts until reload */ }
   render();
-  if (at < VIDEOS.length - 1) play(at + 1);
+  if (current.flow && current.next) play(current.next);
 });
-$('prev').addEventListener('click', () => play(at - 1));
-$('next').addEventListener('click', () => play(at + 1));
+$('prev').addEventListener('click', () => play(current.prev));
+$('next').addEventListener('click', () => play(current.next));
 $('close').addEventListener('click', () => player.close());
 player.addEventListener('click', e => { if (e.target === player) player.close(); });
 player.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
