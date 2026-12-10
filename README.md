@@ -1,6 +1,6 @@
 # tutorial-doosan-erp
 
-Tutorial videos for Doosan ERP (Indonesian captions, English UI, dummy data). Static page, no build step.
+Tutorial videos for Doosan ERP (Indonesian captions, English UI). Production videos use dummy data; Common videos use real master data. Static page, no build step.
 
 ```
 index.html          page and player
