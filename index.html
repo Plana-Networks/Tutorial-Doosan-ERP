@@ -73,11 +73,11 @@ const moduleOf = path => MODULES.find(m => path.startsWith(m.toLowerCase() + '/'
 function row([path, title, secs]) {
   const step = FLOW.findIndex(v => v[0] === path) + 1;
   const meta = [step && `Langkah ${step}`, tab === 'Semua' && moduleOf(path), clock(secs)].filter(Boolean).join(' · ');
-  return `<button class="row" type="button" data-path="${path}">
+  return `<a class="row" href="?v=${path}" data-path="${path}">
     <img src="videos/${path}.jpg" alt="" loading="lazy">
     <div><b>${title}</b><span>${meta}</span></div>
     ${watched.has(path) ? '<span class="done">✓ Ditonton</span>' : ''}
-  </button>`;
+  </a>`;
 }
 
 const group = (heading, videos) => videos.length ? `<h2>${heading}</h2>${videos.map(row).join('')}` : '';
@@ -111,17 +111,22 @@ function play(path) {
   $('prev').disabled = !current.prev;
   $('next').disabled = !current.next;
   video.src = `videos/${path}.mp4`;
+  history.replaceState(null, '', `?v=${path}`); // the address always names the open video
   if (!player.open) player.showModal();
   video.play().catch(() => {}); // autoplay may be blocked; the controls stay usable
 }
 
 document.querySelector('main').addEventListener('click', e => {
-  const el = e.target.closest('button');
+  const el = e.target.closest('button, a.row');
   if (!el) return;
+  // Ctrl/Cmd/Shift click is left to the browser: new tab or window.
+  if (el.matches('a')) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); }
   if (el.dataset.tab) { tab = el.dataset.tab; render(); $('tabs').querySelector('[aria-pressed=true]').focus(); }
   else play(el.dataset.path);
 });
 video.addEventListener('ended', () => {
+  // Re-read first: another tab may have marked videos since this one loaded.
+  try { JSON.parse(localStorage.getItem(KEY))?.forEach(p => watched.add(p)); } catch { /* keep this tab's marks */ }
   watched.add(current.path);
   try { localStorage.setItem(KEY, JSON.stringify([...watched])); } catch { /* private mode: progress lasts until reload */ }
   render();
@@ -131,8 +136,10 @@ $('prev').addEventListener('click', () => play(current.prev));
 $('next').addEventListener('click', () => play(current.next));
 $('close').addEventListener('click', () => player.close());
 player.addEventListener('click', e => { if (e.target === player) player.close(); });
-player.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+player.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); history.replaceState(null, '', location.pathname); });
 render();
+const linked = new URLSearchParams(location.search).get('v');
+if (find(linked)) play(linked);
 </script>
 </body>
 </html>
