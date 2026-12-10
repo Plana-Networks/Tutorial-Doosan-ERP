@@ -1,1 +1,175 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tutorial Doosan ERP</title><style>body{font:18px/1.9 system-ui,sans-serif;max-width:640px;margin:32px auto;padding:0 16px}ul{list-style:none;padding:0}</style><h1>Tutorial Modul Produksi</h1><h2>Batch 1 — input sampai approve</h2><ul><li><a href="batch1/s1-work-instruction.mp4">S1 · Sales: Terbitkan Working Instruction</a></li><li><a href="batch1/01-production-order.mp4">01 · Production Order</a></li><li><a href="batch1/02-line-allocation.mp4">02 · Alokasi Line dan Work Order</a></li><li><a href="batch1/03-production-schedule.mp4">03 · Jadwal Produksi Mingguan</a></li><li><a href="batch1/04-cutting-issue-order.mp4">04 · W/I Pengeluaran Bahan Cutting</a></li><li><a href="batch1/05-cutting.mp4">05 · Potong dan Bundel</a></li><li><a href="batch1/06-production-output.mp4">06 · Output Produksi</a></li><li><a href="batch1/07-qc.mp4">07 · Inspeksi QC</a></li><li><a href="batch1/08-work-completed.mp4">08 · Work Completed</a></li><li><a href="batch1/s2-stock-out.mp4">S2 · Inventory: Stock Out</a></li></ul><h2>Batch 2 — usulan</h2><ul><li>Subcontract Order <em>(belum direkam)</em></li><li>Monthly Production Cost <em>(belum direkam)</em></li><li>Production Reports <em>(belum direkam)</em></li><li>Output Upload <em>(belum direkam)</em></li><li>Production Setting <em>(belum direkam)</em></li><li>Overview Alur Modul <em>(belum direkam)</em></li></ul>
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tutorial Doosan ERP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1f3a'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#10213a;--muted:#5b6b82;--line:#dfe5ee;--bg:#f4f6fa;--card:#fff;--navy:#0b1f3a;--c:#1f5fd0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:radial-gradient(900px 380px at 85% 0,#1d4f9e 0,transparent 70%),var(--navy);color:#fff;padding:44px 0 48px}
+.brand{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#9fc0f5;font-weight:600}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:10px 0 12px;letter-spacing:-.02em}
+header p{margin:0;max-width:620px;color:#c9d6ec}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:26px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:26px;line-height:1.2}
+.stats span{font-size:13px;color:#9fb2d1}
+.start{display:inline-block;margin-top:26px;padding:11px 20px;border-radius:8px;background:#fff;color:var(--navy);font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+nav a{display:flex;align-items:center;gap:8px;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}
+nav a:hover{border-color:var(--c)}
+nav i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+nav em{font-style:normal;color:var(--muted);font-weight:500}
+section{padding:40px 0 4px;scroll-margin-top:56px}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.head i{width:6px;height:28px;border-radius:4px;background:var(--c)}
+h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.desc{margin:0 0 18px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:0 10px 28px rgba(16,33,58,.14);transform:translateY(-3px)}
+.thumb{position:relative;aspect-ratio:16/9;background:#e8edf5;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(11,31,58,.82)}
+.thumb .play::after{content:"";position:absolute;left:21px;top:16px;border:10px solid transparent;border-left:15px solid #fff;border-right:0}
+.card:hover .play{background:var(--c)}
+.time{position:absolute;right:8px;bottom:8px;padding:2px 8px;border-radius:5px;background:rgba(11,31,58,.85);color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.body{padding:13px 15px 16px}
+.code{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--c)}
+.card h3{margin:3px 0 0;font-size:16px;line-height:1.4}
+.empty{border:1px dashed #c3cddd;border-radius:12px;padding:22px;color:var(--muted);background:#fafbfd}
+.soon{margin-top:18px;font-size:14px;color:var(--muted)}
+.soon strong{color:var(--ink)}
+.soon span{display:inline-block;margin:6px 6px 0 0;padding:4px 11px;border:1px dashed #c3cddd;border-radius:99px}
+footer{margin-top:48px;padding:26px 0 34px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+dialog{width:min(1080px,96vw);padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--navy);color:#fff}
+dialog::backdrop{background:rgba(5,12,24,.78)}
+video{display:block;width:100%;max-height:74vh;aspect-ratio:16/9;background:#000}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 16px}
+.bar h4{margin:0;flex:1 1 240px;font-size:15px}
+button{font:inherit;font-size:14px;cursor:pointer;color:#fff;background:#1c3a66;border:0;border-radius:7px;padding:8px 14px}
+button:disabled{opacity:.35;cursor:default}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Doosan ERP · Pusat Pembelajaran</div>
+    <h1>Video Tutorial Doosan ERP</h1>
+    <p>Panduan langkah demi langkah per modul, dari input data sampai approval. Teks penjelas berbahasa Indonesia, tampilan aplikasi berbahasa Inggris.</p>
+    <ul class="stats" id="stats"></ul>
+    <a class="start" href="batch1/s1-work-instruction.mp4" id="start">▶ Mulai alur produksi dari awal</a>
+  </div>
+</header>
+
+<nav aria-label="Modul"><div class="wrap" id="nav"></div></nav>
+
+<main class="wrap" id="main">
+  <noscript><p>Aktifkan JavaScript untuk melihat daftar video.</p></noscript>
+</main>
+
+<footer><div class="wrap">Semua data di dalam video adalah data contoh (dummy).</div></footer>
+
+<dialog id="player" aria-labelledby="title">
+  <video id="video" controls playsinline></video>
+  <div class="bar">
+    <h4 id="title"></h4>
+    <button id="prev" type="button">← Sebelumnya</button>
+    <button id="next" type="button">Berikutnya →</button>
+    <button id="close" type="button">Tutup ✕</button>
+  </div>
+</dialog>
+
+<script>
+// Each video is [file name in batch1/ and thumbs/, code, title, seconds].
+const MODULES = [
+  {id:'sales', name:'Sales', color:'#1f5fd0', desc:'Order penjualan dan instruksi kerja ke produksi.', videos:[
+    ['s1-work-instruction','S1','Terbitkan Working Instruction',234]]},
+  {id:'procurement', name:'Procurement', color:'#7a4bc4', desc:'Pembelian material.', videos:[]},
+  {id:'inventory', name:'Inventory', color:'#0f8a72', desc:'Pergerakan stok material.', videos:[
+    ['s2-stock-out','S2','Stock Out',106]]},
+  {id:'production', name:'Production', color:'#c2620e', desc:'Dari production order sampai pekerjaan selesai.', videos:[
+    ['01-production-order','01','Production Order',167],
+    ['02-line-allocation','02','Alokasi Line dan Work Order',227],
+    ['03-production-schedule','03','Jadwal Produksi Mingguan',160],
+    ['04-cutting-issue-order','04','W/I Pengeluaran Bahan Cutting',126],
+    ['05-cutting','05','Potong dan Bundel',131],
+    ['06-production-output','06','Output Produksi',197],
+    ['07-qc','07','Inspeksi QC',128],
+    ['08-work-completed','08','Work Completed',119]],
+    soon:['Subcontract Order','Monthly Production Cost','Production Reports','Output Upload','Production Setting','Overview Alur Modul']},
+  {id:'exim', name:'Exim', color:'#0b7fa8', desc:'Ekspor dan impor.', videos:[]},
+  {id:'common', name:'Common (Customization)', color:'#a8326a', desc:'Pengaturan umum dan penyesuaian aplikasi.', videos:[]},
+];
+
+// Production flow across modules; "previous / next" in the player follows it.
+const FLOW = ['s1-work-instruction','01-production-order','02-line-allocation','03-production-schedule',
+  '04-cutting-issue-order','s2-stock-out','05-cutting','06-production-output','07-qc','08-work-completed'];
+
+const clock = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const $ = id => document.getElementById(id);
+const all = MODULES.flatMap(m => m.videos);
+
+$('stats').innerHTML = [
+  [all.length, 'video'],
+  [Math.round(all.reduce((n, v) => n + v[3], 0) / 60), 'menit materi'],
+  [MODULES.length, 'modul'],
+].map(([n, label]) => `<li><b>${n}</b><span>${label}</span></li>`).join('');
+
+$('nav').innerHTML = MODULES.map(m =>
+  `<a href="#${m.id}" style="--c:${m.color}"><i></i>${m.name} <em>${m.videos.length}</em></a>`).join('');
+
+$('main').innerHTML = MODULES.map(m => `
+  <section id="${m.id}" style="--c:${m.color}">
+    <div class="head"><i></i><h2>${m.name}</h2></div>
+    <p class="desc">${m.desc}</p>
+    ${m.videos.length ? `<div class="grid">${m.videos.map(([file, code, title, secs]) => `
+      <a class="card" href="batch1/${file}.mp4" data-file="${file}">
+        <div class="thumb">
+          <img src="thumbs/${file}.jpg" alt="" loading="lazy" width="640" height="360">
+          <span class="play"></span><span class="time">${clock(secs)}</span>
+        </div>
+        <div class="body"><div class="code">${code}</div><h3>${title}</h3></div>
+      </a>`).join('')}</div>` : '<div class="empty">Video untuk modul ini sedang disiapkan.</div>'}
+    ${m.soon ? `<div class="soon"><strong>Segera hadir</strong><br>${m.soon.map(t => `<span>${t}</span>`).join('')}</div>` : ''}
+  </section>`).join('');
+
+const player = $('player'), video = $('video');
+let at = 0;
+
+function open(file) {
+  at = FLOW.indexOf(file);
+  const [, code, title] = all.find(v => v[0] === file);
+  $('title').textContent = code + ' · ' + title;
+  $('prev').disabled = at <= 0;
+  $('next').disabled = at >= FLOW.length - 1;
+  video.src = `batch1/${file}.mp4`;
+  if (!player.open) player.showModal();
+  video.play().catch(() => {}); // autoplay may be blocked; the controls stay usable
+}
+
+$('main').addEventListener('click', e => {
+  const card = e.target.closest('.card');
+  if (!card || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  open(card.dataset.file);
+});
+$('start').addEventListener('click', e => { e.preventDefault(); open(FLOW[0]); });
+$('prev').addEventListener('click', () => open(FLOW[at - 1]));
+$('next').addEventListener('click', () => open(FLOW[at + 1]));
+$('close').addEventListener('click', () => player.close());
+player.addEventListener('click', e => { if (e.target === player) player.close(); });
+player.addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load(); });
+</script>
+</body>
+</html>
