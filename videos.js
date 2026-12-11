@@ -29,8 +29,8 @@ const FLOW = [
   ['production/production-schedule', 'Production Schedule', 300, '11-12-2026 12:20'],
   ['production/cutting-issue-order', 'Cutting Issue Order and Cutting', 361, '11-12-2026 12:48'],
   ['production/production-output', 'Production Output and Output Upload', 466, '11-12-2026 13:21'],
+  ['production/qc', 'Production QC', 387, '11-12-2026 13:34'],
   ['production/cutting', 'Potong dan Bundel', 131, '10-12-2026 14:20'],
-  ['production/qc', 'Inspeksi QC', 128, '10-12-2026 14:20'],
   ['production/work-completed', 'Work Completed', 119, '10-12-2026 14:20'],
 ];
 
