@@ -33,6 +33,7 @@ const FLOW = [
   ['exim/export-shipment', 'Export Shipment', 554, '11-12-2026 15:16'],
   ['exim/bc-document', 'BC Document', 681, '11-12-2026 16:13'],
   ['exim/it-inventory-reconciliation', 'IT Inventory and Bonded Reconciliation', 446, '11-12-2026 16:36'],
+  ['exim/customs-report', 'Customs Report and Customs Portal', 262, '11-12-2026 16:44'],
 ];
 
 // Extra material: not a step of the flow. Watched in any order.
