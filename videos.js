@@ -30,6 +30,7 @@ const FLOW = [
   ['production/qc', 'Production QC', 387, '11-12-2026 13:34'],
   ['production/subcon-order', 'Subcon Order', 356, '11-12-2026 13:56'],
   ['production/production-reports', 'Production Reports', 212, '11-12-2026 14:08'],
+  ['exim/export-shipment', 'Export Shipment', 554, '11-12-2026 15:16'],
 ];
 
 // Extra material: not a step of the flow. Watched in any order.
