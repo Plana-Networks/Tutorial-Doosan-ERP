@@ -18,6 +18,7 @@ const FLOW = [
   ['procurement/goods-receipt', 'Goods Receipt', 373, '11-12-2026 09:43'],
   ['procurement/three-way-match', 'Three-Way Match', 171, '11-12-2026 09:51'],
   ['procurement/procurement-reports', 'Procurement Reports', 202, '11-12-2026 10:00'],
+  ['inventory/initial-stock', 'Initial Stock', 446, '11-12-2026 10:29'],
   ['sales/work-instruction', 'Terbitkan Working Instruction', 234, '10-12-2026 14:20'],
   ['production/production-order', 'Production Order', 167, '10-12-2026 14:20'],
   ['production/line-allocation', 'Alokasi Line dan Work Order', 227, '10-12-2026 14:20'],
