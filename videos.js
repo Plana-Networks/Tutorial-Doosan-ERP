@@ -23,8 +23,6 @@ const FLOW = [
   ['inventory/cycle-count', 'Cycle Count', 276, '11-12-2026 10:38'],
   ['inventory/inventory-valuation', 'Inventory Valuation', 205, '11-12-2026 10:56'],
   ['inventory/inventory-reports', 'Inventory Reports', 213, '11-12-2026 10:56'],
-  ['sales/work-instruction', 'Terbitkan Working Instruction', 234, '10-12-2026 14:20'],
-  ['production/line-allocation', 'Alokasi Line dan Work Order', 227, '10-12-2026 14:20'],
   ['production/production-order', 'Production Order and Line Allocation', 476, '11-12-2026 12:06'],
   ['production/production-schedule', 'Production Schedule', 300, '11-12-2026 12:20'],
   ['production/cutting-issue-order', 'Cutting Issue Order and Cutting', 361, '11-12-2026 12:48'],
@@ -32,8 +30,6 @@ const FLOW = [
   ['production/qc', 'Production QC', 387, '11-12-2026 13:34'],
   ['production/subcon-order', 'Subcon Order', 356, '11-12-2026 13:56'],
   ['production/production-reports', 'Production Reports', 212, '11-12-2026 14:08'],
-  ['production/cutting', 'Potong dan Bundel', 131, '10-12-2026 14:20'],
-  ['production/work-completed', 'Work Completed', 119, '10-12-2026 14:20'],
 ];
 
 // Extra material: not a step of the flow. Watched in any order.
