@@ -68,7 +68,7 @@ video{display:block;width:100%;max-height:78vh;aspect-ratio:16/9;background:#000
 <body>
 <header>
   <div class="wrap">
-    <div><h1>Tutorial Doosan ERP</h1><p>Panduan pemakaian per modul</p></div>
+    <div><h1>Tutorial Doosan ERP</h1><p>Panduan pemakaian per modul<span id="updated"></span></p></div>
     <div class="meter"><span id="progress"></span><i><b id="fill"></b></i></div>
   </div>
 </header>
@@ -110,6 +110,7 @@ try { watched = new Set(JSON.parse(localStorage.getItem(KEY))); } catch { watche
 const ALL = [...FLOW, ...EXTRAS];
 const find = path => ALL.find(v => v[0] === path);
 const moduleOf = path => MODULES.find(m => path.startsWith(m.toLowerCase() + '/'));
+const key = t => t.slice(6, 10) + t.slice(3, 5) + t.slice(0, 2) + t.slice(10);
 
 function card([path, title, secs, uploaded]) {
   const step = FLOW.findIndex(v => v[0] === path) + 1;
@@ -126,6 +127,10 @@ function card([path, title, secs, uploaded]) {
 
 const group = (heading, videos) => videos.length ? `<h2>${heading}</h2><div class="grid">${videos.map(card).join('')}</div>` : '';
 const count = m => ALL.filter(v => m === 'Semua' || moduleOf(v[0]) === m).length;
+
+// Newest upload time in the list; DD-MM-YYYY HH:MM is turned around so the strings sort by date.
+const newest = ALL.map(v => v[3]).sort((a, b) => key(a).localeCompare(key(b))).at(-1);
+if (newest) $("updated").textContent = ` · Terakhir diperbarui ${newest} WIB`;
 
 function render() {
   const seen = ALL.filter(v => watched.has(v[0])).length;

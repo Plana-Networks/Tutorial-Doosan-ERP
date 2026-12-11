@@ -7,6 +7,13 @@ const MODULES = ['Sales', 'Procurement', 'Inventory', 'Production', 'Exim', 'Com
 
 // Main flow: watched in this order, numbered, and played one after another.
 const FLOW = [
+  ['sales/smv-bulletin', 'SMV Operation Bulletin', 576, '10-12-2026 20:51'],
+  ['sales/open-costing', 'Open Costing', 195, '10-12-2026 22:02'],
+  ['sales/sample-request', 'Sample Request', 311, '10-12-2026 22:02'],
+  ['sales/scan-to-sales-order', 'Scan PDF H&M sampai Sales Order', 197, '10-12-2026 22:11'],
+  ['sales/costing-link-order-bom', 'Link Open Costing dan Order BOM', 377, '10-12-2026 22:42'],
+  ['sales/factory-allocation-wi', 'Factory Allocation dan Working Instruction', 250, '10-12-2026 23:01'],
+  ['sales/change-request-report', 'Order Change Request dan Sales Report', 216, '10-12-2026 23:12'],
   ['sales/work-instruction', 'Terbitkan Working Instruction', 234, '10-12-2026 14:20'],
   ['production/production-order', 'Production Order', 167, '10-12-2026 14:20'],
   ['production/line-allocation', 'Alokasi Line dan Work Order', 227, '10-12-2026 14:20'],
@@ -22,4 +29,9 @@ const FLOW = [
 // Extra material: not a step of the flow. Watched in any order.
 const EXTRAS = [
   ['common/company-user', 'Company, User, dan User Level', 252, '10-12-2026 18:10'],
+  ['common/organisasi', 'Department, Employee, dan Penomoran Dokumen', 205, '10-12-2026 19:59'],
+  ['common/product', 'Item, Kategori, dan UOM', 335, '10-12-2026 19:59'],
+  ['common/partner-lokasi', 'Customer, Supplier, Market, Region, Warehouse, dan Line', 368, '10-12-2026 19:59'],
+  ['common/finance', 'COA, Currency, Kurs, Bank, Asset, Tax, dan Costing', 376, '10-12-2026 19:59'],
+  ['common/atribut-lain', 'Size, Color, Season, Quality, SMV, Customs, Code, dan Log', 428, '10-12-2026 19:59'],
 ];
