@@ -27,7 +27,7 @@ const FLOW = [
   ['production/line-allocation', 'Alokasi Line dan Work Order', 227, '10-12-2026 14:20'],
   ['production/production-order', 'Production Order and Line Allocation', 476, '11-12-2026 12:06'],
   ['production/production-schedule', 'Production Schedule', 300, '11-12-2026 12:20'],
-  ['production/cutting-issue-order', 'W/I Pengeluaran Bahan Cutting', 126, '10-12-2026 14:20'],
+  ['production/cutting-issue-order', 'Cutting Issue Order and Cutting', 361, '11-12-2026 12:48'],
   ['production/cutting', 'Potong dan Bundel', 131, '10-12-2026 14:20'],
   ['production/production-output', 'Output Produksi', 197, '10-12-2026 14:20'],
   ['production/qc', 'Inspeksi QC', 128, '10-12-2026 14:20'],
